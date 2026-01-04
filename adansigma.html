@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #1a2b1a;
+            color: #e5e5e5;
+            text-align: center;
+            overflow-x: hidden; 
+         }
+
+         body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(144, 255, 106, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(144, 255, 106, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(144, 255, 106, 0.1) 0%, transparent 50%);
+            animation: particleMove 10s infinite linear;
+            z-index: -1;
+         }
+
+        @keyframes particleMove {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+         }
+         nav ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        nav li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        nav a {
+            color: #90ff6a;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+
+        header {
+            padding: 40px 20px;
+            animation: fadeInUp 1s ease-out;
+         }
+
+        p {
+            text-align: justify;
+        }
+          footer {
+            text-align: center;
+            background: #0f180f;
+            padding: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .datetime {
+    position:absolute;
+    top: 10px;
+    right: 5px;
+    background: #243524;
+    border: 2px solid #90ff6a;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #90ff6a;
+    box-shadow: 0 0 10px rgba(144,255,106,0.4);
+    font-weight: bold;
+    z-index: 10;
+}
+
+         
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Tentang Saya</a></li>
+            <li><a href="adanganteng.html">Galery</a></li>
+            <li><a href="adansigma.html">About</a></li>
+            <li><a href="adancool.html">Contact us</a></li>
+        </ul>
+    </nav>
+    <h3>--Awal mula terciptanya band Hindia--</h3>
+    <p>Daniel Baskara Putra, yang dikenal sebagai Hindia, adalah seorang penyanyi, penulis lagu, komposer, dan produser musik ternama asal Indonesia. Ia merupakan alumni Fakultas Ilmu Sosial dan Ilmu Politik di Universitas Indonesia.
+    Hindia mulai belajar memainkan alat musik saat masih duduk di bangku SMA bersama teman-temannya. Namun, kebersamaan mereka dalam bermusik harus berakhir karena masing-masing melanjutkan pendidikan di universitas yang berbeda.
+    Nama panggung Hindia bukan hanya digunakan untuk pekerjaan, tetapi juga sebagai cara untuk memisahkan persona panggungnya dari kehidupan pribadi. Lewat karya musiknya, ia berharap dapat menyampaikan semangat dan dukungan kepada para pendengarnya di mana pun mereka berada.</p>
+    <p>Baskara memulai karier musiknya pada tahun 2012 dengan membentuk grup musik Feast bersama teman-temannya. Hingga tahun 2014, Feast telah merilis 17 single, termasuk lagu Peradaban dan Berita Kehilangan yang berhasil meraih popularitas tinggi.
+    Pada penghujung tahun 2018, Baskara memulai debutnya sebagai penyanyi solo dengan nama Hindia dan memperkenalkan lagu No One Will Find Me. Di tahun yang sama, ia juga meluncurkan sebuah album mini berjudul Tidak Ada Salju di Sini.</p>
+    <p>Hindia adalah nama panggung solois Baskara Putra, yang sebelumnya dikenal sebagai vokalis band rock satir .Feast. Karier solonya dimulai tahun 2018 dengan album debut Menari dengan Bayangan (2019) dan Lagi pula Hidup Akan Berakhir (2023), dikenal karena lirik puitis, personal, dan sering mengangkat keresahan anak muda tentang isu sosial, mental, dan kehidupan sehari-hari, berbeda dengan nuansa politik .Feast. Nama "Hindia" terinspirasi dari lukisan Raden Saleh, dengan harapan namanya akan muncul menggantikan sejarah penjajahan saat dicari di Google.</p>
+    <p>Awal Karier di .Feast: Baskara memulai karier musiknya sebagai vokalis .Feast pada tahun 2012, band dengan lirik kritis sosial yang kuat. Transisi ke Hindia: Pada 2018, ia memulai proyek solo Hindia untuk mengeksplorasi identitas musikal yang lebih personal, berfokus pada lirik yang jujur dan relatable.Makna Nama: Nama "Hindia" dipilih dengan tujuan agar namanya sendiri yang muncul saat diketik di Google, bukan tentang sejarah kolonialisme, serta memberikan kesan "samudera yang membasuh banyak orang".Gaya Musik dan tema,Lirik: Sangat personal, puitis, dan jujur, membahas isu kesehatan mental, hubungan, pekerjaan, hingga pencarian jati diri. 
+    Genre: Indie rock, pop, alternatif, yang sering kali dipadukan dengan musisi lain. Perbedaan dengan .Feast: Jika .Feast lebih satir dan politis, Hindia lebih mengeksplorasi keresahan personal dan kehidupan sehari-hari generasi muda.</p>
+    <p>Lomba Sihir: Nama grup musik yang beranggotakan musisi yang terlibat dalam proyek solonya, dirilis sebagai band pengiring Hindia dengan tema sehari-hari yang ringan. 
+    Karya Penting
+    Album: Menari dengan Bayangan (2019) dan Lagi pula Hidup Akan Berakhir (2023). 
+    Lagu Populer: "Evaluasi", "Secukupnya", "Tinggalkan di Sana", "Jam Makan Siang", "Janji Palsu", dll.Pengaruh
+    Musik Hindia menjadi suara valid bagi keresahan anak muda, menunjukkan bahwa kejujuran dan keberanian bersuara dapat berdampak besar dalam industri musik. </p>
+   
+<footer>
+Muhammad Akhdan Syafaatulloh_251011700815_01SIFP014
+</footer>
+
+<div class="datetime" id="datetime"></div>
+<script>
+    function updateDateTime() {
+    const now = new Date();
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+
+    const date = now.toLocaleDateString('id-ID', options);
+    const time = now.toLocaleTimeString('id-ID');
+
+    document.getElementById("datetime").innerHTML = `${date} | ${time}`;
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+</script>
+    
+</body>
+</html>

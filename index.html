@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #1a2b1a;
+            color: #e5e5e5;
+            text-align: center;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* Background particles efek (titik hijau kecil yang bergerak) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(144, 255, 106, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(144, 255, 106, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(144, 255, 106, 0.1) 0%, transparent 50%);
+            animation: particleMove 10s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes particleMove {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        header {
+            padding: 40px 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+            border-right: 2px solid #90ff6a;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #90ff6a; }
+        }
+
+        /* FOTO PROFIL BULAT + ANIMASI GLOW */
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #90ff6a;
+            box-shadow: 0 0 20px #6acc55;
+            animation: glow 3s infinite alternate, bounceIn 1.5s ease-out;
+            transition: transform 0.4s;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 14px #90ff6a; }
+            100% { box-shadow: 0 0 35px #90ff6a; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        nav li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        nav a {
+            color: #90ff6a;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            animation: pulse 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        section {
+            padding: 60px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background untuk section music yang sama dengan kartu */
+        #music {
+            background: #243524;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(144, 255, 106, 0.3);
+        }
+
+        #projects {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+
+        .project-card {
+            background: #243524;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 0 10px rgba(144, 255, 106, 0.15);
+            transition: transform .3s ease, box-shadow .3s ease;
+            animation: fadeInUp .9s ease-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(144, 255, 106, 0.35);
+        }
+
+        /* Styling untuk kartu musik dengan thumbnail */
+        .music-card {
+            background: #243524;
+            width: 200px;
+            padding: 15px;
+            border-radius: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
+            animation: slideInUp 1s ease-out;
+        }
+        .music-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 12px #90ff6a;
+            animation: bounce 0.5s;
+        }
+        .music-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        .music-card img:hover {
+            transform: rotate(5deg);
+        }
+        .music-card h3 {
+            font-size: 16px;
+            margin: 0;
+            color: #90ff6a;
+        }
+        .music-card p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .music-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: #0f180f;
+            padding: 10px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .datetime {
+            position:absolute;
+            top: 15px;
+            right: 15px;
+            background: #243524;
+            border: 2px solid #90ff6a;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #90ff6a;
+            box-shadow: 0 0 10px rgba(144,255,106,0.4);
+            font-weight: bold;
+            z-index: 10;
+        }  
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="gambar/sigma.jpeg" class="profile-pic" alt="Foto Profil">
+
+    <h1>Muhammad Akhdan Syafaatulloh</h1>
+    <p>| Designer | Creator |</p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Tentang Saya</a></li>
+            <li><a href="adanganteng.html">Galery</a></li>
+            <li><a href="adansigma.html">About</a></li>
+            <li><a href="adancool.html">Contact us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>Tentang Saya</h2>
+    <p>Hai perkenalkan saya Muhammad Akhdan Syafaatulloh yang sering di panggil "adan" saya
+        mempunyai banyak hal yang ingin saya lakukan dan saya juga mempunyai yang 
+        sudah saya tanam di diri saya yaitu,
+        "humoris,loyal,dan selalu ada buat temen tapi jika itu soal mimpi saya akan lebih fokus buat mengejarnya"
+    </p>
+</section>
+<section id="projects">
+    <h2>Hobi saya</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <h3>Mancing</h3>
+        </div>
+        <div class="project-card">
+            <h3>Main Game</h3>
+         </div>
+        <div class="project-card">
+            <h3>Sepak bola</h3>
+        </div>
+    </div>
+</section>
+
+
+<footer>
+    <p>M.Akhdan.Syafaatulloh_251011700815_01SIFP014</p>
+</footer>
+
+<div class="datetime" id="datetime"></div>
+
+<script>
+    function playMusic(musicFile){
+        let audio = document.getElementById("bgMusic");
+        audio.src = musicFile;
+        audio.play();
+    }
+
+    // Animasi scroll: Tambahkan class 'visible' saat section masuk viewport
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => observer.observe(section));
+
+     function updateDateTime() {
+    const now = new Date();
+    const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+
+    const date = now.toLocaleDateString('id-ID', options);
+    const time = now.toLocaleTimeString('id-ID');
+
+    document.getElementById("datetime").innerHTML = `${date} | ${time}`;
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+</script>
+
+</body>
+</html>
